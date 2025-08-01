@@ -128,7 +128,7 @@ describe('Resolving example', () => {
                 config.chain.source.tokens.USDC.address,
                 config.chain.destination.tokens.USDC.address
             )
-
+            console.log("..........................................................")
             // User creates order
             const secret = uint8ArrayToHex(randomBytes(32)) // note: use crypto secure random number in real world
             const order = Sdk.CrossChainOrder.new(
@@ -178,7 +178,7 @@ describe('Resolving example', () => {
                     allowMultipleFills: false
                 }
             )
-
+            console.log(order)
             const signature = await srcChainUser.signOrder(srcChainId, order)
             const orderHash = order.getOrderHash(srcChainId)
             // Resolver fills order
